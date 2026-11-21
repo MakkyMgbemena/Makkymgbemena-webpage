@@ -1,0 +1,28 @@
+import"./modulepreload-polyfill-B5Qt9EMX.js";const b="coastline.save.v1",p="coastline.tour.v1",l=9e3,d={NG:"₦",US:"$",SDG:"SDG ",INR:"₹",KRW:"₩",CA:"C$"},S={NG:"Lagos",US:"New York",SDG:"Khartoum",INR:"Mumbai",KRW:"Seoul",CA:"Toronto"},k={NG:"🇳🇬",SDG:"🇸🇩",INR:"🇮🇳",KRW:"🇰🇷",US:"🇺🇸",CA:"🇨🇦"},y={default:{title:"Hey, welcome in!",body:"Make yourself at home. Let me give you a quick look around so you know the local vibe, food, and everyday etiquette before you head out.",cta:"Show me around"},US:{title:"Hey, welcome in!",body:"Make yourself at home. Let me give you a quick look around so you know the local vibe, food, and everyday etiquette before you head out.",cta:"Show me around"},CA:{title:"Coucou, installe-toi.",body:"On y va? Let me walk you through the unspoken rules—from café etiquette to how we actually talk—so you don't stick out.",cta:"C'est parti"},SDG:{title:"Hababak ashara!",body:"Ya zol, come sit. Let's pour some shai and I'll put you onto the real vibe around here before you step outside.",cta:"Yalla, let's go"},NG:{title:"How far! You don land.",body:"Drop your load, no form stranger. Make I run you through how we dey move here so nobody go sell you story.",cta:"Oya, show me"},INR:{title:"Aao yaar, come in!",body:"Relax bro, no tension. Let me give you the real lowdown on how things work here—food, banter, sab kuch (everything).",cta:"Chalo, dikhao"},KRW:{title:"Eoseo wa! Glad you made it.",body:"Don't stress the rules—I got you. Let me show you how we eat, drink, and read the nunchi (눈치) so you blend right in.",cta:"Kaja! (가자!)"}},h=[{kicker:"Coastline Trips · 2 of 3",title:"Your choices move the story",body:"Pick a chapter, then tap an option to answer. Some choices win you access with the crew, some cost you."},{kicker:"Coastline Trips · 3 of 3",title:"It remembers where you stopped",body:"Coins, gems and chapters are saved on this phone. Close the tab and the boat waits where you left it."}];function c(){try{return JSON.parse(localStorage.getItem(b)||"null")}catch{return null}}function w(t){const e={naira:0,gems:0,chapters:0,...c()||{},...t};try{localStorage.setItem(b,JSON.stringify(e))}catch{}return e}function f(){try{return localStorage.getItem(p)==="1"}catch{return!0}}function m(){try{localStorage.setItem(p,"1")}catch{}}const a=t=>document.getElementById(t);function g(){const t=c()||{},e=t.region||"NG",o=Number(t.naira||0),s=o>=l;a("country").value=e,a("countryFlag").textContent=k[e]||"",a("coinSymbol").textContent=d[e]||"",a("coinNow").textContent=o.toLocaleString("en-US"),a("coinGoal").textContent=l.toLocaleString("en-US"),a("coinFill").style.width=Math.min(100,o/l*100)+"%",a("coinsNote").textContent=s?"Cashout unlocked":(l-o).toLocaleString("en-US")+" to cashout",a("profileName").textContent=t.name||"Guest",a("heroTitle").textContent=(S[e]||"Your city")+": Evening Social & Dining Etiquette";const n=a("redeem");n.setAttribute("aria-disabled",s?"false":"true"),n.disabled=!s}let u=0;function C(t){const e=y[t]||y.default;return[{kicker:"Coastline Trips · 1 of 3",title:e.title,body:e.body,cta:e.cta},h[0],h[1]]}function N(){if(f())return;const t=c()||{},e=C(t.region);u=0;const o=document.createElement("div");o.className="tour-veil";function s(){const n=e[u],r=u===e.length-1,i=e.map((L,v)=>`<span class="${v===u?"on":""}"></span>`).join("");o.innerHTML=`<section class="tour-card" role="dialog" aria-modal="true" aria-label="Welcome tour">
+      <div class="tour-head">
+        <span class="tour-avatar"><img src="assets/bg/coastline-party.jpg" alt=""></span>
+        <div>
+          <p class="tour-kicker">${n.kicker}</p>
+          <h2 class="tour-title">${n.title}</h2>
+        </div>
+      </div>
+      <p class="tour-body">${n.body}</p>
+      <div class="tour-dots" aria-hidden="true">${i}</div>
+      <div class="tour-actions">
+        <button class="tour-btn" type="button" data-tour-skip>Skip tour</button>
+        <button class="tour-btn primary" type="button" data-tour-next>${n.cta||(r?"Start playing":"Show me")}</button>
+      </div>
+    </section>`,o.querySelector("[data-tour-skip]").addEventListener("click",()=>{m(),o.remove()}),o.querySelector("[data-tour-next]").addEventListener("click",()=>{if(r){m(),o.remove();return}u+=1,s()})}s(),document.body.appendChild(o)}a("country").addEventListener("change",t=>{const e=t.target.value;w({region:e,currency:d[e]||""}),g()});function E(){const t=c();return!!(t&&t.scene&&t.chapters>0)}function F(){try{if(sessionStorage.getItem("coastline.resume.v1")==="1")return}catch{}const t=c()||{},e=t.region||"NG",o=Number(t.chapters||0),s=Number(t.naira||0),n=t.name?", "+t.name:"",r=document.createElement("div");r.className="tour-veil",r.innerHTML=`<section class="tour-card" role="dialog" aria-modal="true" aria-label="Resume game">
+    <div class="tour-head">
+      <span class="tour-avatar"><img src="assets/bg/coastline-party.jpg" alt=""></span>
+      <div>
+        <p class="tour-kicker">Saved progress</p>
+        <h2 class="tour-title">Welcome back${n}!</h2>
+      </div>
+    </div>
+    <p class="tour-body">You stopped at chapter ${o}. ${d[e]||""}${s.toLocaleString("en-US")} and ${Number(t.gems||0)} gems are waiting on this phone.</p>
+    <div class="tour-actions">
+      <button class="tour-btn" type="button" data-resume-stay>Back to lobby</button>
+      <button class="tour-btn primary" type="button" data-resume-go>Continue</button>
+    </div>
+  </section>`;const i=()=>{try{sessionStorage.setItem("coastline.resume.v1","1")}catch{}};r.querySelector("[data-resume-stay]").addEventListener("click",()=>{i(),r.remove()}),r.querySelector("[data-resume-go]").addEventListener("click",()=>{i(),location.href="./?play=1"}),document.body.appendChild(r)}g();E()?F():N();
