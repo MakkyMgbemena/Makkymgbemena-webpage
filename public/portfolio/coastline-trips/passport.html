@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12100E">
+<title>Coastline Trips - My Passport</title>
+  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/passport-BcZMPo3M.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/store-CK7iKWJ6.js">
+  <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/store-CZTb22vk.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar glass">
+    <a class="brand" href="lobby.html" aria-label="Coastline Trips lobby">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 16h18l-2.4 3.2a2 2 0 0 1-1.6.8H7a2 2 0 0 1-1.6-.8Z"/>
+          <path d="M6.5 16V9.5h11V16"/><path d="M12 9.5V5"/><path d="M12 5l4 2.2"/><path d="M2 20h20"/>
+        </svg>
+      </span>
+      <span class="brand-text">COASTLINE<br>TRIPS</span>
+    </a>
+
+    <a class="city-chip" id="cityChip" href="settings.html#region"></a>
+
+    <div class="actions">
+      <a class="icon-btn" href="settings.html" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 2.6v2.5M12 18.9v2.5M21.4 12h-2.5M5.1 12H2.6M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8M18.6 18.6l-1.8-1.8M7.2 7.2 5.4 5.4"/>
+        </svg>
+      </a>
+      <a class="profile" id="profileBtn" href="passport.html" aria-current="page">
+        <span class="avatar" id="profileInitials" aria-hidden="true">GT</span>
+        <span id="profileName">Guest</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="passport-grid">
+
+    <aside class="passport-side">
+      <section class="panel glass pf-id">
+        <span class="pf-avatar" id="pfInitials" aria-hidden="true">GT</span>
+        <p class="pf-tag" id="pfTag">GUEST TRAVELLER</p>
+        <h1 class="pf-name" id="pfName">Guest traveller</h1>
+        <p class="pf-meta" id="pfMeta">Travelling from Lagos, Nigeria</p>
+        <div class="pf-buttons">
+          <a class="acct-btn primary" href="./?play=1">Continue trip</a>
+          <a class="acct-btn" href="settings.html">Settings</a>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <p class="panel-kicker">Invite</p>
+        <h2 class="panel-title">Bring a friend</h2>
+        <p class="panel-desc">They start with a stamp. You get one when they finish Chapter 1.</p>
+        <div class="invite-code" id="inviteCode">CT-TRIP00</div>
+        <div class="copy-row">
+          <button class="acct-btn" id="copyInvite" type="button">Copy code</button>
+          <button class="acct-btn" id="shareInvite" type="button">Share</button>
+        </div>
+      </section>
+
+      <section class="panel glass" id="accountPanel">
+        <p class="panel-kicker">Account</p>
+        <h2 class="panel-title" id="accountTitle">Playing as a guest</h2>
+        <p class="panel-desc" id="accountDesc">This passport lives on this phone. Create an account to carry it to another device.</p>
+        <button class="acct-btn" id="createAccount" type="button">Create an account</button>
+      </section>
+    </aside>
+
+    <div class="passport-main">
+      <section class="stat-row">
+        <div class="stat glass"><b id="statChapters">0/5</b><span>Chapters</span></div>
+        <div class="stat glass"><b id="statCards">0/6</b><span>Culture cards</span></div>
+        <div class="stat glass"><b id="statStamps">0</b><span>Stamps</span></div>
+        <div class="stat glass"><b id="statSince" class="stat-date">-</b><span>Member since</span></div>
+      </section>
+
+      <section class="panel glass">
+        <p class="panel-kicker">Rewards credit</p>
+        <h2 class="panel-title">What you have earned</h2>
+        <p class="wallet-amount" id="walletAmount">&#8358;0</p>
+        <p class="wallet-sub">Earned by playing. Credit is never bought.</p>
+        <div class="wallet-bar"><div class="wallet-fill" id="walletFill"></div></div>
+        <p class="wallet-note" id="walletNote">9,000 credit unlocks a redemption.</p>
+        <div class="ledger">
+          <div class="ledger-row"><span>Earned</span><b id="ledEarned">&#8358;0</b></div>
+          <div class="ledger-row"><span>Pending</span><b id="ledPending">&#8358;0</b></div>
+          <div class="ledger-row"><span>Redeemed</span><b id="ledRedeemed">&#8358;0</b></div>
+        </div>
+        <div class="btn-row">
+          <button class="acct-btn primary" id="redeemBtn" type="button" disabled>Redeem credit</button>
+          <a class="acct-btn" href="settings.html#payments">Payout method</a>
+        </div>
+        <p class="hint">Payouts are not live yet. Add a payout method in Settings so the first redemption has somewhere to land.</p>
+      </section>
+
+      <section class="panel glass">
+        <p class="panel-kicker">Passport</p>
+        <h2 class="panel-title">Stamps</h2>
+        <p class="panel-desc" id="stampsDesc">Your first stamp lands when you finish Chapter 1.</p>
+        <div class="stamps" id="stamps"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

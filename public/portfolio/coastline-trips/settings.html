@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12100E">
+<title>Coastline Trips - Settings</title>
+  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/settings-DcEPrlhE.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/store-CK7iKWJ6.js">
+  <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/store-CZTb22vk.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar glass">
+    <a class="brand" href="lobby.html" aria-label="Coastline Trips lobby">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 16h18l-2.4 3.2a2 2 0 0 1-1.6.8H7a2 2 0 0 1-1.6-.8Z"/>
+          <path d="M6.5 16V9.5h11V16"/><path d="M12 9.5V5"/><path d="M12 5l4 2.2"/><path d="M2 20h20"/>
+        </svg>
+      </span>
+      <span class="brand-text">COASTLINE<br>TRIPS</span>
+    </a>
+
+    <a class="city-chip" id="cityChip" href="#region"></a>
+
+    <div class="actions">
+      <a class="icon-btn" href="settings.html" aria-label="Settings" aria-current="page" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 2.6v2.5M12 18.9v2.5M21.4 12h-2.5M5.1 12H2.6M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8M18.6 18.6l-1.8-1.8M7.2 7.2 5.4 5.4"/>
+        </svg>
+      </a>
+      <a class="profile" href="passport.html">
+        <span class="avatar" id="profileInitials" aria-hidden="true">GT</span>
+        <span id="profileName">Guest</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="settings-grid">
+    <nav class="set-nav glass" aria-label="Settings sections">
+      <a class="set-link on" href="#account">Account</a>
+      <a class="set-link" href="#region">Region &amp; currency</a>
+      <a class="set-link" href="#payments">Payments &amp; payouts</a>
+      <a class="set-link" href="#notifications">Notifications</a>
+      <a class="set-link" href="#privacy">Privacy &amp; data</a>
+      <a class="set-link" href="#appearance">Appearance</a>
+      <a class="set-link" href="#legal">Legal</a>
+    </nav>
+
+    <div class="set-stack">
+
+      <section class="panel glass set-panel" id="account">
+        <h2 class="panel-title">Account</h2>
+        <p class="panel-desc">How the crew knows you and how you would sign in.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="setName">Display name</label>
+            <input class="input" id="setName" maxlength="20" autocomplete="off" placeholder="First name or nickname">
+          </div>
+          <div class="field">
+            <label for="setEmail">Email</label>
+            <input class="input" id="setEmail" type="email" autocomplete="off" placeholder="you@example.com" disabled>
+          </div>
+        </div>
+        <p class="hint" id="accountStatus">Playing as a guest. Accounts are not connected yet.</p>
+        <div class="btn-row">
+          <button class="acct-btn" id="createAccountBtn" type="button">Create an account</button>
+          <button class="acct-btn" id="signOutBtn" type="button" disabled title="Available when accounts go live">Sign out</button>
+        </div>
+      </section>
+
+      <section class="panel glass set-panel" id="region">
+        <h2 class="panel-title">Region &amp; currency</h2>
+        <p class="panel-desc">Your city, your currency, and the voice the game speaks to you in.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="setRegion">Region</label>
+            <select class="input" id="setRegion">
+              <option value="NG">Nigeria</option>
+              <option value="US">United States</option>
+              <option value="SDG">Sudan</option>
+              <option value="INR">India</option>
+              <option value="KRW">Korea</option>
+              <option value="CA">Canada</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setCurrency">Currency</label>
+            <input class="input" id="setCurrency" readonly>
+          </div>
+        </div>
+        <p class="hint" id="regionHint"></p>
+      </section>
+
+      <section class="panel glass set-panel" id="payments">
+        <h2 class="panel-title">Payments &amp; payouts</h2>
+        <p class="panel-desc">Where a redemption would land once payouts open.</p>
+        <div class="status-row">
+          <span class="status-pill">Payouts not live yet</span>
+          <span class="status-note">Nothing is charged or paid out today.</span>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="payoutMethod">Payout method</label>
+            <select class="input" id="payoutMethod">
+              <option value="bank">Bank transfer</option>
+              <option value="mobile">Mobile money</option>
+              <option value="card">Debit card</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payoutHolder">Name on account</label>
+            <input class="input" id="payoutHolder" autocomplete="off" placeholder="As it appears on the account">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="payoutAccount">Account or mobile number</label>
+            <input class="input" id="payoutAccount" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000">
+          </div>
+          <div class="field">
+            <label for="payoutCurrency">Payout currency</label>
+            <input class="input" id="payoutCurrency" readonly>
+          </div>
+        </div>
+        <p class="hint">Minimum redemption: <b id="minRedeem">9,000</b> rewards credit. The name on the account has to match your profile before the first payout.</p>
+        <div class="btn-row">
+          <button class="acct-btn" id="savePayout" type="button">Save payout details</button>
+        </div>
+      </section>
+
+      <section class="panel glass set-panel" id="notifications">
+        <h2 class="panel-title">Notifications</h2>
+        <p class="panel-desc">Culture, not pressure. Nothing here is about money.</p>
+        <div class="toggle">
+          <div class="toggle-text"><b>Daily culture card</b><span>One new card a day, no countdowns.</span></div>
+          <label class="switch"><input type="checkbox" id="notifDaily" aria-label="Daily culture card"><i aria-hidden="true"></i></label>
+        </div>
+        <div class="toggle">
+          <div class="toggle-text"><b>Weekend challenge</b><span>A nudge when the weekend challenge opens.</span></div>
+          <label class="switch"><input type="checkbox" id="notifChallenge" aria-label="Weekend challenge"><i aria-hidden="true"></i></label>
+        </div>
+        <div class="toggle">
+          <div class="toggle-text"><b>Referral activity</b><span>When a friend joins with your code.</span></div>
+          <label class="switch"><input type="checkbox" id="notifReferral" aria-label="Referral activity"><i aria-hidden="true"></i></label>
+        </div>
+        <div class="toggle">
+          <div class="toggle-text"><b>Email</b><span>Available once accounts are connected.</span></div>
+          <label class="switch"><input type="checkbox" id="notifEmail" aria-label="Email notifications" disabled><i aria-hidden="true"></i></label>
+        </div>
+      </section>
+
+      <section class="panel glass set-panel" id="privacy">
+        <h2 class="panel-title">Privacy &amp; data</h2>
+        <p class="panel-desc">Everything the game knows about you lives in this browser, on this device. Nothing is uploaded.</p>
+        <div class="btn-row">
+          <button class="acct-btn" id="exportData" type="button">Export my data</button>
+          <button class="acct-btn danger" id="clearData" type="button">Clear data on this device</button>
+        </div>
+      </section>
+
+      <section class="panel glass set-panel" id="appearance">
+        <h2 class="panel-title">Appearance</h2>
+        <p class="panel-desc">The look stays the same. The movement is yours to control.</p>
+        <div class="toggle">
+          <div class="toggle-text"><b>Reduce motion</b><span>No fades, lifts or sliding toggles.</span></div>
+          <label class="switch"><input type="checkbox" id="reduceMotion" aria-label="Reduce motion"><i aria-hidden="true"></i></label>
+        </div>
+        <div class="toggle">
+          <div class="toggle-text"><b>Sound</b><span>Scene and stamp sounds.</span></div>
+          <label class="switch"><input type="checkbox" id="sound" aria-label="Sound"><i aria-hidden="true"></i></label>
+        </div>
+      </section>
+
+      <section class="panel glass set-panel" id="legal">
+        <h2 class="panel-title">Legal</h2>
+        <p class="panel-desc">The paperwork behind the trip.</p>
+        <ul class="legal-list">
+          <li><a href="/terms.html" target="_blank" rel="noopener">Terms of use <small>&#8599;</small></a></li>
+          <li><a href="/privacy.html" target="_blank" rel="noopener">Privacy policy <small>&#8599;</small></a></li>
+          <li><span>Payout policy <small>with payouts</small></span></li>
+          <li><span>Photo and content licences <small>prototype</small></span></li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
