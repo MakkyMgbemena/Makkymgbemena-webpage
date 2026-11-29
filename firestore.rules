@@ -1,18 +1,30 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ================= GAME: coastline-trips (start) =================
+    // Delete this block and the games/ collection to detach the game.
+    // Coins and gems are player state, not a ledger: the engine writes them,
+    // and there is no cash-out path by design.
+
+    match /games/coastline-trips/players/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+             "name", "email", "region", "currency", "coins", "gems",
+             "chapters", "unlocked", "scene", "profile", "updatedAt"
+           ])
+        && request.resource.data.updatedAt is timestamp;
+
+      allow delete: if false;
+    }
+    // ================== GAME: coastline-trips (end) ==================
+
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 9, 22);
+      allow read, write: if false;
     }
   }
 }

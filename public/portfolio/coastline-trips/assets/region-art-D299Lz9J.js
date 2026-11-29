@@ -1,0 +1,1 @@
+const r={NG:"assets/bg/coastline-party.jpg",SDG:"assets/bg/sudan.jpg",KRW:"assets/bg/korea.jpg"};function n(t){const e=document.documentElement,s=r[t];if(s){const o=new URL(s,document.baseURI).href;e.style.setProperty("--region-art",`url("${o}")`)}else e.style.removeProperty("--region-art");e.dataset.region=t||""}export{n as a};

@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12100E">
 <title>Coastline Trips - Settings</title>
-  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/settings-BZLExbiS.js"></script>
-  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/region-art-DFRtsQEF.js">
-  <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/region-art-jSLdM0Zk.css">
+  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/settings-CCfmCkfo.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/store-CEBF3G-u.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/firebase-iVAu7Ys6.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/auth-zNMqe-mZ.js">
+  <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/account-CVqcnpPx.css">
 </head>
 <body>
 <div class="shell">
@@ -26,13 +27,15 @@
 
     <a class="city-chip" id="cityChip" href="#region"></a>
 
+    <div class="xp" title="Experience from chapters, culture cards, stamps and streak">
+      <span class="xp-level" id="xpLevel">1</span>
+      <span class="xp-meta">
+        <span class="xp-rank" id="xpRank">Newcomer</span>
+        <span class="xp-track"><span class="xp-fill" id="xpFill"></span></span>
+      </span>
+    </div>
+
     <div class="actions">
-      <a class="icon-btn" href="settings.html" aria-label="Settings" aria-current="page" title="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <circle cx="12" cy="12" r="3.2"/>
-          <path d="M12 2.6v2.5M12 18.9v2.5M21.4 12h-2.5M5.1 12H2.6M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8M18.6 18.6l-1.8-1.8M7.2 7.2 5.4 5.4"/>
-        </svg>
-      </a>
       <a class="profile" href="passport.html">
         <span class="avatar" id="profileInitials" aria-hidden="true">GT</span>
         <span id="profileName">Guest</span>
@@ -44,7 +47,6 @@
     <nav class="set-nav glass" aria-label="Settings sections">
       <a class="set-link on" href="#account">Account</a>
       <a class="set-link" href="#region">Region &amp; currency</a>
-      <a class="set-link" href="#payments">Payments &amp; payouts</a>
       <a class="set-link" href="#notifications">Notifications</a>
       <a class="set-link" href="#privacy">Privacy &amp; data</a>
       <a class="set-link" href="#appearance">Appearance</a>
@@ -66,10 +68,10 @@
             <input class="input" id="setEmail" type="email" autocomplete="off" placeholder="you@example.com" disabled>
           </div>
         </div>
-        <p class="hint" id="accountStatus">Playing as a guest. Accounts are not connected yet.</p>
+        <p class="hint" id="accountStatus"></p>
         <div class="btn-row">
           <button class="acct-btn" id="createAccountBtn" type="button">Create an account</button>
-          <button class="acct-btn" id="signOutBtn" type="button" disabled title="Available when accounts go live">Sign out</button>
+          <button class="acct-btn" id="signOutBtn" type="button" disabled>Sign out</button>
         </div>
       </section>
 
@@ -96,43 +98,6 @@
         <p class="hint" id="regionHint"></p>
       </section>
 
-      <section class="panel glass set-panel" id="payments">
-        <h2 class="panel-title">Payments &amp; payouts</h2>
-        <p class="panel-desc">Where a redemption would land once payouts open.</p>
-        <div class="status-row">
-          <span class="status-pill">Payouts not live yet</span>
-          <span class="status-note">Nothing is charged or paid out today.</span>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="payoutMethod">Payout method</label>
-            <select class="input" id="payoutMethod">
-              <option value="bank">Bank transfer</option>
-              <option value="mobile">Mobile money</option>
-              <option value="card">Debit card</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="payoutHolder">Name on account</label>
-            <input class="input" id="payoutHolder" autocomplete="off" placeholder="As it appears on the account">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="payoutAccount">Account or mobile number</label>
-            <input class="input" id="payoutAccount" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000">
-          </div>
-          <div class="field">
-            <label for="payoutCurrency">Payout currency</label>
-            <input class="input" id="payoutCurrency" readonly>
-          </div>
-        </div>
-        <p class="hint">Minimum redemption: <b id="minRedeem">9,000</b> rewards credit. The name on the account has to match your profile before the first payout.</p>
-        <div class="btn-row">
-          <button class="acct-btn" id="savePayout" type="button">Save payout details</button>
-        </div>
-      </section>
-
       <section class="panel glass set-panel" id="notifications">
         <h2 class="panel-title">Notifications</h2>
         <p class="panel-desc">Culture, not pressure. Nothing here is about money.</p>
@@ -141,15 +106,15 @@
           <label class="switch"><input type="checkbox" id="notifDaily" aria-label="Daily culture card"><i aria-hidden="true"></i></label>
         </div>
         <div class="toggle">
-          <div class="toggle-text"><b>Weekend challenge</b><span>A nudge when the weekend challenge opens.</span></div>
-          <label class="switch"><input type="checkbox" id="notifChallenge" aria-label="Weekend challenge"><i aria-hidden="true"></i></label>
+          <div class="toggle-text"><b>Return reminder</b><span>A friendly nudge if you have been away a few hours.</span></div>
+          <label class="switch"><input type="checkbox" id="notifReminder" aria-label="Return reminder"><i aria-hidden="true"></i></label>
         </div>
         <div class="toggle">
           <div class="toggle-text"><b>Referral activity</b><span>When a friend joins with your code.</span></div>
           <label class="switch"><input type="checkbox" id="notifReferral" aria-label="Referral activity"><i aria-hidden="true"></i></label>
         </div>
         <div class="toggle">
-          <div class="toggle-text"><b>Email</b><span>Available once accounts are connected.</span></div>
+          <div class="toggle-text"><b>Email</b><span>Email reminders are not switched on yet.</span></div>
           <label class="switch"><input type="checkbox" id="notifEmail" aria-label="Email notifications" disabled><i aria-hidden="true"></i></label>
         </div>
       </section>
@@ -182,7 +147,6 @@
         <ul class="legal-list">
           <li><a href="/terms.html" target="_blank" rel="noopener">Terms of use <small>&#8599;</small></a></li>
           <li><a href="/privacy.html" target="_blank" rel="noopener">Privacy policy <small>&#8599;</small></a></li>
-          <li><span>Payout policy <small>with payouts</small></span></li>
           <li><span>Photo and content licences <small>prototype</small></span></li>
         </ul>
       </section>
