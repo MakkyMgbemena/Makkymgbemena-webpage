@@ -1,9 +1,0 @@
-import{l as m,b,a as y,c as g,i as C,t as $,d as h,s as x,e as k,f as v,r as L}from"./base-Bz0TCuJC.js";/* empty css                */import{d as l}from"./chapters-D4wYzOOw.js";import{a as N}from"./region-art-D299Lz9J.js";const n=e=>document.getElementById(e),r=m(),i=r.region,p=L(i),c=(l.regions[i]||l.regions.NG).chapters,f=b(r,i);y(r);N(i);n("countryChip").innerHTML=`<span class="flag" aria-hidden="true">${p.flag}</span><span>${p.city}, ${p.label}</span>`;n("coinsChip").textContent=`${g(r).toLocaleString("en-US")} coins`;n("profileInitials").textContent=C(r.name);n("profileName").textContent=r.name||"Guest";n("routeKicker").textContent=p.label+" route";n("routeTitle").textContent=`${c[0].stop} to ${c[c.length-1].stop}`;n("route").innerHTML=c.map((e,s)=>{const t=f.completed.includes(e.id),d=!t&&s<f.unlocked,o=!t&&!d,a=!e.script||e.script.length===0,u=t?"Stamped":o?"Locked":a?"Awaiting script":`Enter · ${l.meta.entryCost} coins`;return`<article class="stop ${t?"is-done":""} ${o?"is-locked":""}">
-    <span class="stop-index">${t?"✓":s+1}</span>
-    <div class="stop-body">
-      <p class="stop-title">${e.stop}</p>
-      <p class="stop-sub">Chapter ${s+1}${t?" · stamped":o?" · finish the stop before it":""}</p>
-    </div>
-    <button class="stop-btn" type="button" data-chapter="${e.id}" data-index="${s}"
-      ${o||a?"disabled":""}>${u}</button>
-  </article>`}).join("");n("route").addEventListener("click",e=>{const s=e.target.closest("[data-chapter]");if(!s)return;const t=c.find(u=>u.id===s.dataset.chapter),d=Number(s.dataset.index),o=b(m(),i);if(!t||!t.script||t.script.length===0){$("This chapter is empty. Add its script to data/chapters.json.");return}if(o.completed.includes(t.id)){location.href=h(`play.html?chapter=${t.id}`);return}const a=Number(l.meta.entryCost);if(g(m())<a){$(`You need ${a} coins to enter ${t.stop}.`);return}x(a),k(i,d+1),location.href=h(`play.html?chapter=${t.id}`)});v();
