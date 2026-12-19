@@ -1,4 +1,4 @@
-import{z as p,t as r,j as g,l as k,D}from"./base-Bz0TCuJC.js";let e=null,i=null;function d(){e&&(e.remove(),e=null,document.removeEventListener("keydown",y))}function y(l){l.key==="Escape"&&d()}function x(l){if(e)return;i=l||null,e=document.createElement("div"),e.className="daily-veil",e.innerHTML=`
+import{y as p,t as r,h as g,l as h,D as k}from"./base-3Tu8122V.js";let e=null,i=null;function d(){e&&(e.remove(),e=null,document.removeEventListener("keydown",y))}function y(l){l.key==="Escape"&&d()}function x(l){if(e)return;i=l||null,e=document.createElement("div"),e.className="daily-veil",e.innerHTML=`
     <section class="daily-card" role="dialog" aria-modal="true" aria-label="Daily rewards">
       <button class="daily-close" type="button" data-close aria-label="Close">&times;</button>
       <h2 class="daily-title">Daily Culture Rewards</h2>
@@ -8,7 +8,7 @@ import{z as p,t as r,j as g,l as k,D}from"./base-Bz0TCuJC.js";let e=null,i=null;
         <span class="daily-hint">One reward a day. Miss a day and the board starts over.</span>
         <button class="acct-btn primary" type="button" data-claim></button>
       </div>
-    </section>`;const m=e.querySelector("[data-grid]"),u=e.querySelector("[data-sub]"),o=e.querySelector("[data-claim]");function n(){const a=g(k()),t=a.claimedToday?a.lastIndex+1:a.index+1;u.textContent=a.claimedToday?`Day ${t} collected. Come back tomorrow for day ${a.index%7+1}.`:`Day ${t} of 7 is ready to collect.`,m.innerHTML=D.map((s,c)=>{const b=c<a.index,v=!a.claimedToday&&c===a.index,f=["daily-bubble",b?"is-done":"",v?"is-today":"",s.chest?"is-chest":""].filter(Boolean).join(" "),$=s.gems?`<small>+${s.gems} freeze${s.gems>1?"s":""}</small>`:"";return`<div class="${f}">
+    </section>`;const m=e.querySelector("[data-grid]"),u=e.querySelector("[data-sub]"),o=e.querySelector("[data-claim]");function n(){const a=g(h()),t=a.claimedToday?a.lastIndex+1:a.index+1;u.textContent=a.claimedToday?`Day ${t} collected. Come back tomorrow for day ${a.index%7+1}.`:`Day ${t} of 7 is ready to collect.`,m.innerHTML=k.map((s,c)=>{const b=c<a.index,v=!a.claimedToday&&c===a.index,f=["daily-bubble",b?"is-done":"",v?"is-today":"",s.chest?"is-chest":""].filter(Boolean).join(" "),$=s.gems?`<small>+${s.gems} freeze${s.gems>1?"s":""}</small>`:"";return`<div class="${f}">
         <b>${s.coins}</b>
         <small>coins</small>
         ${$}

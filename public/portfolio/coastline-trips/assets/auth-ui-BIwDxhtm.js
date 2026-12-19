@@ -1,4 +1,4 @@
-import{signUp as w,signIn as E,friendlyError as x}from"./auth-wHYViGSD.js";import"./base-Bz0TCuJC.js";let e=null,u=null;function S(y,v){if(e)return;const d=v||{};let a=y==="signin"?"signin":"create";e=document.createElement("div"),e.className="auth-veil",e.innerHTML=`
+import{signUp as w,signIn as E,friendlyError as x}from"./auth-BPUpBIJ0.js";import"./base-3Tu8122V.js";let e=null,u=null;function S(y,v){if(e)return;const d=v||{};let a=y==="signin"?"signin":"create";e=document.createElement("div"),e.className="auth-veil",e.innerHTML=`
     <section class="auth-card" role="dialog" aria-modal="true" aria-label="Account">
       <button class="auth-close" type="button" data-close aria-label="Close">&times;</button>
       <div class="auth-tabs" role="tablist">

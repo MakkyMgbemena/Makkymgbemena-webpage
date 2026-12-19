@@ -3,44 +3,577 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12100E">
-<title>Coastline Trips - Chapter Route</title>
-  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/chapters-BeRMBTQG.js"></script>
-  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/base-Bz0TCuJC.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/chapters-D2nC3I9D.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/region-art-D299Lz9J.js">
-  <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/account-BExjmUX-.css">
+<meta name="theme-color" content="#0b0a08">
+<title>Coastline Trips - Select a city</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0a08;
+    --gold: #d4af37;
+    --gold-light: #fce7c2;
+    --muted: #b8afa6;
+    --white: #ffffff;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ribbon-h: 70px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--sans);
+  }
+  body { overflow: hidden; }
+
+  .app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+
+  /* ---------- ribbon ---------- */
+  .ribbon {
+    flex: 0 0 var(--ribbon-h);
+    height: var(--ribbon-h);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px;
+    background: #0e0d0b;
+    border-bottom: 1px solid rgba(255, 228, 181, 0.12);
+  }
+  .ribbon-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--serif);
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    line-height: 1.06;
+  }
+  .ribbon-brand:hover { color: var(--gold-light); }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 228, 181, 0.25);
+    border-radius: 8px;
+    color: var(--gold);
+  }
+  .ribbon-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 228, 181, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 11px;
+    color: var(--gold-light);
+    white-space: nowrap;
+  }
+  .ribbon-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .coin-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 30%, #fce7c2, #d4af37);
+    color: #12100e;
+    font-size: 9px;
+    font-weight: 800;
+  }
+  .ribbon-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 30%, #e8c98a, #8a6a2a);
+    color: #2b1d06;
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  /* ---------- main layout ---------- */
+  .route-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 27.94% 1fr;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(
+        ellipse 58% 64% at 64% 48%,
+        rgba(212, 175, 55, 0.16) 0%,
+        rgba(150, 110, 55, 0.10) 24%,
+        rgba(22, 31, 52, 0.28) 54%,
+        rgba(8, 11, 17, 0) 82%
+      ),
+      radial-gradient(circle at 64% 44%, transparent 34%, rgba(0, 0, 0, 0.55) 100%),
+      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: auto, auto, 64px 64px, 64px 64px;
+  }
+
+  /* ---------- sidebar ---------- */
+  .route-side {
+    min-height: 0;
+    overflow-y: auto;
+    padding: clamp(36px, 12vh, 130px) 9% 28px;
+  }
+  .kicker {
+    margin: 0 0 12px;
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .route-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(38px, 4.2vw, 60px);
+    line-height: 1;
+  }
+  .title-rule {
+    width: 100%;
+    height: 1px;
+    margin: 18px 0 16px;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.7), rgba(212, 175, 55, 0.05));
+  }
+  .side-desc {
+    margin: 0 0 22px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .route-progress { margin-bottom: 26px; }
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .progress-track {
+    height: 3px;
+    margin-top: 6px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .city-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .city-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 228, 181, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--white);
+    font-family: var(--serif);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .city-row:hover {
+    border-color: rgba(212, 175, 55, 0.5);
+    background: rgba(212, 175, 55, 0.07);
+  }
+  .city-row.is-active {
+    border-color: rgba(212, 175, 55, 0.95);
+    background: rgba(212, 175, 55, 0.13);
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+  }
+  .city-row.is-locked .city-name { color: rgba(255, 255, 255, 0.65); }
+  .city-num { color: var(--muted); font-size: 14px; width: 1.8em; }
+  .city-main { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .city-name { font-size: 24px; line-height: 1.1; font-weight: 600; }
+  .city-state {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .city-badge {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 228, 181, 0.2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .city-row.is-open .city-badge,
+  .city-row.is-done .city-badge {
+    color: var(--gold-light);
+    border-color: rgba(212, 175, 55, 0.6);
+  }
+  .city-row.is-done .city-badge { background: rgba(212, 175, 55, 0.12); }
+
+  /* ---------- map ---------- */
+  .map-panel {
+    position: relative;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .map-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  .map-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .map-edge-glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .map-state-shapes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .map-state-shapes path {
+    fill: rgba(212, 175, 55, 0);
+    stroke: rgba(252, 231, 194, 0);
+    stroke-width: 1.4px;
+    vector-effect: non-scaling-stroke;
+    transition: fill 0.22s ease, stroke 0.22s ease, filter 0.22s ease;
+  }
+  .map-state-shapes path.is-lit {
+    fill: rgba(212, 175, 55, 0.16);
+    stroke: rgba(252, 231, 194, 0.9);
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.7));
+  }
+  .route-trail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 2px;
+    transform-origin: 0 50%;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0.95) 0 5px,
+      transparent 5px 14px
+    );
+    background-size: 14px 100%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .route-trail.is-running {
+    animation: routeTrail 0.95s linear forwards;
+  }
+  @keyframes routeTrail {
+    0% { opacity: 0; clip-path: inset(0 100% 0 0); background-position: 0 0; }
+    10% { opacity: 1; }
+    65% { opacity: 1; clip-path: inset(0 0 0 0); background-position: 0 0; }
+    100% { opacity: 0; clip-path: inset(0 0 0 0); background-position: 56px 0; }
+  }
+
+  .route-beam {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 3px;
+    transform-origin: 0 50%;
+    background: linear-gradient(
+      90deg,
+      rgba(252, 231, 194, 0) 0%,
+      rgba(255, 232, 164, 0.55) 18%,
+      rgba(255, 246, 210, 0.78) 50%,
+      rgba(255, 232, 164, 0.55) 82%,
+      rgba(252, 231, 194, 0) 100%
+    );
+    box-shadow:
+      0 0 8px rgba(255, 224, 140, 0.75),
+      0 0 20px rgba(212, 175, 55, 0.45),
+      0 0 36px rgba(212, 175, 55, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .route-beam.is-running {
+    animation: routeBeam 0.95s linear forwards;
+  }
+  @keyframes routeBeam {
+    0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+    12% { opacity: 1; }
+    60% { opacity: 1; clip-path: inset(0 0 0 0); }
+    100% { opacity: 0; clip-path: inset(0 0 0 0); }
+  }
+
+  .map-pins {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .map-pin {
+    --pin-dot: 24px;
+    position: absolute;
+    transform: translate(-12px, -50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 3;
+  }
+  .map-pin.is-locked { opacity: 0.78; }
+  .pin-glow {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 100, 0.38), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .pin-dot {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 var(--pin-dot);
+    width: var(--pin-dot);
+    height: var(--pin-dot);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .pin-dot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #fff2c0 35%, rgba(212, 175, 55, 0.9) 62%, transparent 76%);
+    box-shadow: 0 0 8px 2px rgba(255, 226, 140, 0.5);
+  }
+  .pin-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent 48%, rgba(255, 248, 220, 0.85) 50%, transparent 52%) center / 100% 100% no-repeat,
+      linear-gradient(0deg, transparent 48%, rgba(255, 248, 220, 0.85) 50%, transparent 52%) center / 100% 100% no-repeat,
+      linear-gradient(45deg, transparent 48%, rgba(255, 248, 220, 0.4) 50%, transparent 52%) center / 64% 64% no-repeat,
+      linear-gradient(-45deg, transparent 48%, rgba(255, 248, 220, 0.4) 50%, transparent 52%) center / 64% 64% no-repeat;
+  }
+  .pin-label {
+    position: relative;
+    z-index: 1;
+    font-family: var(--serif);
+    font-size: clamp(15px, 1.1vw, 20px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    text-shadow: 0 1px 5px #000;
+  }
+  .pin-label b { font-weight: 700; }
+  .map-pin.is-active .pin-glow,
+  .map-pin.is-hot .pin-glow { opacity: 1; }
+  .map-pin.is-active .pin-dot,
+  .map-pin.is-hot .pin-dot { filter: drop-shadow(0 0 6px rgba(255, 230, 150, 0.9)); }
+  .map-pin.is-active .pin-label,
+  .map-pin.is-hot .pin-label {
+    color: var(--gold-light);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+  }
+
+  .enter-btn {
+    position: absolute;
+    right: 4%;
+    bottom: 5%;
+    z-index: 4;
+    min-width: 130px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #fce7c2, #d4af37);
+    color: #12100e;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ---------- toast + mobile ---------- */
+  .acct-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 80;
+    transform: translate(-50%, 12px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(20, 18, 16, 0.92);
+    border: 1px solid rgba(255, 228, 181, 0.3);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .acct-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { height: auto; min-height: 100vh; }
+    .route-layout { grid-template-columns: 1fr; }
+    .route-side {
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 228, 181, 0.08);
+      padding: 40px 7% 28px;
+      overflow: visible;
+    }
+    .map-panel { min-height: 60vh; }
+  }
+</style>
+  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/chapters-DTltQH_T.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/base-3Tu8122V.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/chapters-CamhTkcK.js">
 </head>
 <body>
-<div class="shell">
-  <header class="topbar glass">
-    <a class="brand" href="lobby.html" aria-label="Back to lobby">
+<div class="app">
+  <header class="ribbon">
+    <a class="ribbon-brand" href="lobby.html" aria-label="Back to the passport center" title="Back to the passport center">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 16h18l-2.4 3.2a2 2 0 0 1-1.6.8H7a2 2 0 0 1-1.6-.8Z"/>
-          <path d="M6.5 16V9.5h11V16"/><path d="M12 9.5V5"/><path d="M12 5l4 2.2"/><path d="M2 20h20"/>
+          <path d="M6.5 16V9.5h11V16"/>
+          <path d="M12 9.5V5"/>
+          <path d="M12 5l4 2.2"/>
+          <path d="M2 20h20"/>
         </svg>
       </span>
-      <span class="brand-text">COASTLINE<br>TRIPS</span>
+      <span>COASTLINE<br>TRIPS</span>
     </a>
-    <a class="city-chip" id="countryChip" href="settings.html#region"></a>
-    <div class="coins-chip" id="coinsChip">150 coins</div>
-    <div class="actions">
-      <a class="profile" href="passport.html">
-        <span class="avatar" id="profileInitials" aria-hidden="true">GT</span>
-        <span id="profileName">Guest</span>
-      </a>
-    </div>
+
+    <span class="ribbon-pill" id="countryPill">
+      <span id="countryCode">NG</span>
+      <span id="countryText">Lagos, Nigeria</span>
+    </span>
+
+    <span class="ribbon-right">
+      <span class="ribbon-pill" id="coinPill">
+        <span class="coin-dot" id="coinSymbol">&#8358;</span>
+        <span id="coinCount">150</span>
+      </span>
+      <span class="ribbon-pill profile-pill">
+        <span class="ribbon-avatar" id="profileInitials">GT</span>
+        <span id="profileName"></span>
+      </span>
+    </span>
   </header>
 
-  <main class="route-wrap">
-    <div class="route-head">
-      <p class="panel-kicker" id="routeKicker">Route</p>
-      <h1 class="route-title" id="routeTitle">Lagos to Oyo</h1>
-      <p class="panel-desc" id="routeSub">Each stop costs 100 coins to enter. Finishing one pays 60 and stamps your passport.</p>
-    </div>
-    <div class="route" id="route"></div>
-    <p class="hint">Chapters are empty until their scripts are added to <code>data/chapters.json</code>.</p>
+  <main class="route-layout">
+    <aside class="route-side">
+      <p class="kicker">YOUR JOURNEY<br>NIGERIA ROUTE</p>
+      <h1 class="route-title">Select a city</h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="side-desc">Choose a stop to explore</p>
+
+      <div class="route-progress">
+        <div class="progress-row">
+          <span>Route progress</span>
+          <span id="progressText">1 / 5</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="city-list" id="cityList"></div>
+    </aside>
+
+    <section class="map-panel" id="mapPanel">
+      <div class="map-frame" id="mapFrame">
+        <img class="map-svg" src="assets/bg/nigerian-map-2-night-wireframe.png" alt="Nigeria map">
+        <img class="map-edge-glow" src="assets/bg/nigerian-map-2-edge-glow.svg" alt="" aria-hidden="true">
+        <svg class="map-state-shapes" viewBox="0 0 253.77995 196.75929" preserveAspectRatio="none" aria-hidden="true">
+          <g transform="translate(53.864979,-28.355768)">
+            <path data-chapter-id="ng-lagos" d="m -7.7041596,176.48427 -0.079375,0.52917 v 0.0529 l -4.2068754,-0.7673 -4.947708,-0.42333 -8.307916,0.42333 -0.423334,-0.0794 -0.238125,-0.18521 -0.185208,-0.21167 -0.291042,-0.1852 0.185209,-0.10584 0.132291,-0.0265 0.105834,0.0265 0.132291,0.10584 0.291042,-0.29105 0.132292,0.10584 0.02646,0.29104 0.07938,0.29104 0.687917,-0.635 0.105833,0.0265 0.05292,0.15875 h 0.15875 l 0.264583,-0.0794 0.370417,-0.0265 0.3175,-0.0529 0.291041,-0.15875 0.291042,-0.29104 0.02646,-0.21167 -0.05292,-0.23812 0.02646,-0.15875 0.185208,-0.0794 h 0.79375 l 0.396875,-0.0794 0.873125,-0.26459 0.264584,0.0794 0.423333,-0.18521 0.396875,-0.21167 0.264583,-0.3175 0.105834,-0.42333 0.238125,-0.0794 1.613958,-0.23812 -0.132292,-0.10583 -0.132291,-0.0529 -0.105834,-0.0265 -0.15875,0.0529 -1.084791,-0.26459 -1.11125,0.42334 -1.031875,0.58208 -0.9525,0.3175 h -0.343959 l -0.211666,0.0265 -0.661459,0.37042 -0.238125,0.0794 -0.211666,0.0529 h -0.264584 l -0.05292,-0.0529 -0.238125,-0.0794 h -0.238125 l -0.132292,-0.0794 -0.05292,-0.0794 -0.07937,-0.23813 -0.02646,-0.23812 0.132292,-0.42334 0.02646,-0.26458 -0.343958,0.18521 -0.238125,0.21166 -0.423334,0.4498 -0.15875,0.0794 h -0.185208 l -0.185208,0.0529 -0.07937,0.15875 0.02646,0.13229 0.132292,0.29104 v 0.15875 l -0.07938,0.21167 -0.264584,0.42333 -0.07937,0.23813 -0.05292,0.13229 -0.15875,0.10583 -0.07937,0.13229 0.105833,0.15875 0.105833,0.10584 0.05292,0.10583 0.02646,0.10583 0.105834,0.10584 -0.105834,0.42333 -1.137708,0.13229 -2.169583,-0.10583 -2.566459,0.29104 -2.989791,-0.15875 -4.365625,0.42333 v -1.19062 l 0.15875,-0.87313 h 0.132291 l 0.635,0.0529 0.661459,-0.0529 0.502708,0.15875 0.47625,-0.0265 0.529167,-0.34395 0.370416,-0.42334 v -0.26458 l 0.211667,-0.10583 4.233333,0.1852 1.137709,-0.15875 0.291041,-0.3175 0.185209,-0.9525 0.291041,-0.39687 0.3175,-0.3175 0.264584,-1.00542 0.132291,-0.29104 0.608542,-0.21167 0.449792,0.1323 0.873125,0.44979 0.47625,0.58208 0.687916,0.0265 0.370417,-0.0794 0.238125,-0.3175 0.05292,-0.29104 0.185208,-0.15875 11.324167,-0.0794 1.164166,0.3175 -0.211667,0.50271 -0.47625,0.37041 -0.15875,0.47625 0.211667,0.47625 v 0.23813 l 0.555625,0.44979 0.582083,-0.29104 0.608542,-0.39688 0.635,-0.13229 0.555625,0.18521 0.185208,0.42333 -0.185208,0.39688 -1.11125,0.635 0.02646,0.47625 0.449792,0.26458 0.555625,0.15875 0.264583,0.23813 0.3439588,0.21166 0.4497916,-0.10583 1.0847917,0.0265 0.555625,0.18521 z"/>
+            <path data-chapter-id="ng-abuja" d="m 55.95459,119.96927 0.05292,0.39688 -0.05292,0.37041 -0.238125,0.15875 -0.238125,0.0529 -0.343959,0.635 -0.449791,2.09021 -0.05292,1.19062 0.07937,1.905 -0.899583,3.91584 -0.846667,2.32833 -0.687917,1.08479 -0.846666,0.9525 -2.487084,1.21709 -2.751666,0.74083 -2.804584,0.42333 -0.15875,0.0265 -0.714375,0.10583 -0.714375,-0.0794 -1.190625,0.0529 -0.873125,-0.10584 -0.476249,-0.82021 -0.132292,-0.34395 -0.185208,-13.86417 0.105833,-0.55563 0.47625,-0.21166 3.571875,-0.13229 1.164166,0.34395 1.825625,1.74625 0.926042,0.52917 0.105833,-0.0529 2.725209,-3.83645 1.852083,-0.21167 0.555625,0.0265 0.529167,0.0794 0.47625,0.21167 0.423333,-0.3175 0.635,-0.84667 0.687917,0.26459 0.343958,0.66145 z"/>
+            <path data-chapter-id="ng-ibadan" d="m 3.1702153,151.66636 0.1058333,1.00541 1.5345833,4.10104 v 0.79375 l -0.9525,0.26459 -0.8466666,0.42333 -0.3439583,0.89958 -0.15875,0.92605 v 1.48166 l -0.052917,0.50271 0.052917,0.44979 -0.052917,0.42334 -0.2116667,0.15875 -0.5291666,-0.0529 -0.238125,-0.10583 -0.97895834,-0.635 -0.71437499,-0.3175 -0.76729166,0.23812 -0.82020831,0.635 -0.5291667,0.89958 -0.15875,0.50271 -0.2910416,0.42334 -0.7672917,0.39687 -0.2910417,-0.37042 -0.7937499,0.0529 -0.3439584,0.10583 -0.3175,0.1323 h -0.4233333 l -0.396875,-0.1323 -0.6879167,0.37042 -0.5556249,-0.0265 -0.1058334,-0.29104 -0.052917,-0.29104 -0.1852084,-0.50271 -0.238125,-0.47625 -0.635,-0.55562 -0.8995833,0.0529 -0.7408334,0.44979 -0.767292,0.10584 -0.15875,-0.89959 -0.423333,-0.79375 -1.375834,0.635 1.322917,-7.01145 -0.105833,-0.55563 -0.370417,-0.44979 -0.3175,-0.60854 -0.423333,-0.55563 -0.529167,-0.3175 -0.396875,-0.44979 0.02646,-0.55562 0.317499,-0.50271 0.185209,-0.52917 0.07937,-0.58208 0.07938,-1.27 0.3175,-0.87313 1.322916,0.34396 0.978959,-0.71437 -0.02646,-0.42334 0.185209,-0.18521 0.211666,-0.15875 0.3704174,-0.5027 0.396875,-0.42334 0.6085417,0.23813 0.5291666,0.47625 0.714375,1.13771 0.79375,0.15875 0.396875,-0.42334 0.5820833,-0.39687 0.1058334,-0.10584 0.1058333,-0.1852 0.15875,-0.1323 0.052917,0.0529 0.3175,-0.26458 0.3704166,-0.21167 0.3439583,-0.13229 0.4233334,-0.0794 0.1058333,-0.13229 0.15875,-0.23812 0.052917,-0.66146 -0.15875,-0.66146 1.27,-0.0529 1.2699999,0.1323 1.0847917,-0.23813 0.50270832,-0.21167 0.52916668,-0.13229 0.026458,0.13229 0.15875,-0.13229 1.0847917,-0.10583 0.7672916,-0.3175 0.79375,0.0265 0.4233333,0.66146 0.5820834,0.39687 1.11125,-0.15875 0.2910416,0.0794 -0.4497916,1.56104 -0.6085417,0.52916 -0.7408333,0.37042 -0.8995833,1.16417 -0.15875,2.32833 z"/>
+            <path data-chapter-id="ng-calabar" d="m 59.500006,189.52823 0.635,0.47625 0.714375,0.26458 0.343959,0.89959 -0.185209,1.08479 0.449792,2.03729 0.9525,1.77271 -0.264583,0.68792 -0.899584,-0.15875 -1.031875,-0.79375 -1.084791,-0.60855 -0.661459,-1.00541 -0.9525,-0.68792 -0.740833,-0.10583 -0.529167,0.37041 0.132292,1.32292 -0.47625,1.05833 -0.02646,0.26459 0.47625,0.13229 0.211666,0.37042 -0.132291,0.37041 -0.555625,0.37042 -0.978959,-0.13229 -0.873125,0.23812 -0.05292,0.39688 0.211666,0.34396 0.02646,0.37041 -0.264584,1.21709 -0.07937,0.84666 0.132292,0.89959 -0.132292,0.87312 -0.635,0.635 -0.423333,0.68792 0.264583,0.9525 -0.132291,0.34396 -0.05292,0.3175 0.423333,0.76729 0.132292,0.82021 -1.296458,-0.87313 -1.031875,-0.0265 -0.740834,-0.29104 h -0.740833 l -1.5875,0.34396 -0.79375,-0.26458 -0.264583,-1.50813 2.010833,-3.06917 0.07937,-0.92604 -0.370417,-0.71437 1.402292,-4.10104 0.740833,-0.82021 0.238125,-0.47625 0.185209,-0.52917 0.264583,-0.39687 0.132292,-0.4498 v -0.52916 l -0.07937,-0.52917 v -0.52917 l -0.132292,-0.5027 -0.211667,-0.37042 0.15875,-0.29104 0.185209,-0.87313 -0.238125,-2.16958 -0.740834,-0.66146 -0.555625,-0.13229 -0.978958,-0.50271 -0.396875,-0.34396 0.899583,-1.13771 1.296459,-0.68791 0.132291,0.0794 0.05292,0.0794 0.899583,-0.15875 0.9525,-0.0265 1.27,0.9525 0.02646,1.13771 -0.185209,1.24354 1.164167,0.55562 2.831042,0.0529 1.031875,0.47625 0.15875,0.66146 z"/>
+            <path data-chapter-id="ng-benin" d="m 37.513132,173.30927 0.02646,0.29104 v 0.26459 l -0.608542,0.74083 -0.555625,0.18521 -0.687916,-0.13229 -0.687917,0.0265 -1.164167,0.5027 -2.38125,1.4023 -1.825625,0.76729 -0.502708,0.3175 -0.820208,1.00541 h -0.555625 l -0.370417,-0.635 -0.502708,-0.5027 -0.661459,-0.0794 -0.449791,0.42333 -0.264584,0.55563 -0.07938,0.68792 0.635,1.08479 0.05292,0.66146 0.238125,0.76729 0.582083,0.97896 1.164167,1.05833 0.370417,0.0794 0.264583,0.23813 v 0.74083 l -0.238125,0.74084 -0.79375,0.92604 -1.084792,0.82021 -0.79375,0.92604 -1.005416,0.71437 -1.905,0.42334 h -0.343959 l -0.3175,-0.10584 -0.02646,-0.3175 0.07937,-0.21166 -0.105833,-0.23813 -0.211667,-0.18521 -0.105833,-0.21166 0.423333,-0.68792 0.07938,-0.71438 -0.529167,-0.39687 -0.661458,-0.37042 -1.058333,-1.13771 -2.275417,-1.24354 -1.190625,0.0529 -1.084792,0.66146 -0.105833,0.26458 -0.185208,0.15875 -0.211667,-0.0529 -0.343958,-0.13229 -0.740834,-0.52916 -0.740833,-0.0529 -0.582083,0.10583 -1.243542,-0.0794 -0.211666,0.47625 0.105833,0.635 -1.11125,0.97896 -0.3439585,0.13229 -0.396875,-0.29104 -0.15875,-1.00542 0.1852084,-1.29646 -0.9260417,-1.05833 -1.349375,-0.635 v -0.60854 l -0.3439583,-0.55563 -0.2116667,-0.15875 -0.238125,-0.10583 H 6.1864653 l -0.1852084,-0.0794 -0.052917,-0.26458 -0.396875,-0.47625 -0.47625,-0.39688 -0.396875,-0.23812 -0.1058334,-0.18521 0.052917,-0.13229 0.1058333,-0.13229 0.1322917,-0.26459 0.1058333,-0.55562 0.2645834,-0.42333 0.4233333,-0.1323 0.47625,-0.26458 0.2645833,-0.47625 0.15875,-0.58208 0.3175,-0.47625 0.4497917,-1.03188 -0.3439584,-1.00541 -0.3175,-0.52917 -0.1852083,-0.0794 -0.079375,-0.15875 v -0.60854 l 0.052917,-0.26458 0.079375,-0.635 0.2116666,-0.42333 0.6085417,-0.74084 0.6879167,-0.66146 0.2645833,-0.52916 0.3175,-0.42334 v -0.47625 l 0.238125,-0.26458 0.3175,-0.13229 h 5.4239579 l 0.899583,0.68792 -0.3175,0.5027 -0.211666,0.52917 0.529166,1.29646 0.423334,-0.0794 0.9525,-0.76729 0.555625,0.0529 0.238125,0.21167 0.635,0.13229 0.3175,-0.10584 0.211666,-0.13229 0.291042,-0.47625 0.07937,-0.26458 0.238125,-1.21708 0.185208,-0.50271 0.423334,-0.10584 v -0.29104 l 0.07937,-0.13229 0.105833,-0.0529 0.07937,-0.15875 -0.07937,-0.23812 -0.264583,-0.60854 0.02646,-0.66146 0.238125,-0.71438 0.529167,-0.52916 0.264583,-0.34396 0.105833,-0.47625 0.899584,-2.01083 -0.05292,-0.21167 0.02646,-0.23813 0.423334,-0.47625 0.47625,-0.42333 0.3175,-0.21167 0.264583,-0.26458 0.185208,-0.635 -0.07937,-0.44979 -0.105833,-0.26458 -0.07937,-0.60855 0.211667,-0.42333 -0.105834,-0.3175 -0.582083,-0.39687 0.185208,-0.66146 0.264584,-0.23813 0.529166,-0.10583 0.238125,-0.13229 0.449792,-0.50271 0.343958,-0.60854 0.343959,0.18521 0.396875,-0.0794 0.3175,0.21167 -0.07937,0.37041 0.635,0.21167 0.132291,0.44979 -0.211666,0.84667 0.502708,0.66146 0.873125,-0.0265 0.899583,-0.37042 0.396875,-0.23812 0.370417,-0.0794 0.211667,0.34396 0.291041,0.23813 0.635,0.42333 0.555625,0.635 0.449792,0.0265 0.740833,-0.18521 0.396875,0.0529 0.502709,0.42333 0.423333,1.08479 0.264583,0.34396 0.07937,0.37042 0.238125,0.37041 0.978959,-0.18521 0.79375,-0.3175 0.529166,-0.0529 0.291042,0.23812 0.211667,0.26459 0.05292,0.34395 0.264584,0.1323 0.502708,0.15875 0.05292,0.15875 0.291041,0.68791 0.05292,0.15875 0.02646,0.39688 -0.07937,0.34396 -0.238125,0.71437 -0.07937,1.00542 -0.15875,0.44979 -0.02646,0.21167 v 0.84666 l -0.02646,0.18521 -0.502709,1.08479 -0.211666,0.74084 -0.02646,0.34395 0.105834,1.00542 -0.07937,2.48708 0.07937,0.82021 z"/>
+          </g>
+        </svg>
+        <div class="route-trail" id="routeTrail" aria-hidden="true"></div>
+        <div class="route-beam" id="routeBeam" aria-hidden="true"></div>
+        <div class="map-pins" id="mapPins"></div>
+      </div>
+      <button class="enter-btn" type="button" id="enterBtn">Enter Lagos</button>
+    </section>
   </main>
 </div>
 </body>
