@@ -1,0 +1,1 @@
+const o="/portfolio/coastline-trips/";function s(e){return o+String(e).replace(/^\.?\//,"")}function n(e){document.querySelectorAll("a[href]").forEach(r=>{const t=r.getAttribute("href");!t||t.startsWith("#")||t.startsWith("/")||/^[a-z]+:/i.test(t)||r.setAttribute("href",s(t))})}export{n as f,s as t};
