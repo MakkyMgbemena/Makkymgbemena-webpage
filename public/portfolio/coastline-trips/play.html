@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/play-YMmRxTSZ.js"></script>
-  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/store-G77vWk3M.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/currency-coin-CjgP7isJ.js">
+  <script type="module" crossorigin src="/portfolio/coastline-trips/assets/play-Bhdyt6gr.js"></script>
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/base-CBSwAWVu.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/currency-coin-DutGNsbD.js">
+  <link rel="modulepreload" crossorigin href="/portfolio/coastline-trips/assets/chapters-DH5vl8XN.js">
   <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/currency-coin-DAHRqWxX.css">
-  <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/play-md2OzG6g.css">
+  <link rel="stylesheet" crossorigin href="/portfolio/coastline-trips/assets/play-DlDMvb0n.css">
 </head>
 <body>
 <main class="game-shell">
@@ -76,9 +77,9 @@
       <div class="progress-block">
         <div class="progress-copy">
           <span>Route progress</span>
-          <strong>1 / 5</strong>
+          <strong id="journeyProgress">1 / 5</strong>
         </div>
-        <div class="progress-track"><span></span></div>
+        <div class="progress-track"><span id="journeyProgressFill"></span></div>
       </div>
 
       <nav class="side-nav" aria-label="Journey navigation">
@@ -94,9 +95,9 @@
       </nav>
 
       <div class="journey-footer">
-        <span class="stamp">1</span>
+        <span class="stamp" id="journeyStamp">1</span>
         <span>
-          <strong>1 stamp collected</strong>
+          <strong id="journeyStampLabel">1 stamp collected</strong>
           <small id="stampSub">Four more across Lagos</small>
         </span>
       </div>

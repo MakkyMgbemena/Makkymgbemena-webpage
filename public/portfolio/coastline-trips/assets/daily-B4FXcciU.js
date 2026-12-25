@@ -1,4 +1,4 @@
-import{v as p,t as r,e as g,l as k,D}from"./store-G77vWk3M.js";let e=null,i=null;function d(){e&&(e.remove(),e=null,document.removeEventListener("keydown",y))}function y(l){l.key==="Escape"&&d()}function x(l){if(e)return;i=l||null,e=document.createElement("div"),e.className="daily-veil",e.innerHTML=`
+import{D as p,g as r,m as g,l as k,E as D}from"./base-CBSwAWVu.js";let e=null,i=null;function d(){e&&(e.remove(),e=null,document.removeEventListener("keydown",y))}function y(l){l.key==="Escape"&&d()}function h(l){if(e)return;i=l||null,e=document.createElement("div"),e.className="daily-veil",e.innerHTML=`
     <section class="daily-card" role="dialog" aria-modal="true" aria-label="Daily rewards">
       <button class="daily-close" type="button" data-close aria-label="Close">&times;</button>
       <h2 class="daily-title">Daily Culture Rewards</h2>
@@ -13,4 +13,4 @@ import{v as p,t as r,e as g,l as k,D}from"./store-G77vWk3M.js";let e=null,i=null
         <small>coins</small>
         ${$}
         <small class="daily-day">day ${s.day}${s.chest?" · chest":""}</small>
-      </div>`}).join(""),o.disabled=a.claimedToday,o.textContent=a.claimedToday?"Come back tomorrow":`Claim day ${a.index+1}`}o.addEventListener("click",()=>{const a=p();if(!a.ok){r("Today's reward is already collected.");return}const t=a.reward;r(`Day ${t.day}: +${t.coins} coins${t.gems?`, +${t.gems} freeze${t.gems>1?"s":""}`:""}`),n(),i&&i()}),e.querySelector("[data-close]").addEventListener("click",d),e.addEventListener("click",a=>{a.target===e&&d()}),document.body.appendChild(e),document.addEventListener("keydown",y),n()}export{x as openDailyBoard};
+      </div>`}).join(""),o.disabled=a.claimedToday,o.textContent=a.claimedToday?"Come back tomorrow":`Claim day ${a.index+1}`}o.addEventListener("click",()=>{const a=p();if(!a.ok){r("Today's reward is already collected.");return}const t=a.reward;r(`Day ${t.day}: +${t.coins} coins${t.gems?`, +${t.gems} freeze${t.gems>1?"s":""}`:""}`),n(),i&&i()}),e.querySelector("[data-close]").addEventListener("click",d),e.addEventListener("click",a=>{a.target===e&&d()}),document.body.appendChild(e),document.addEventListener("keydown",y),n()}export{h as openDailyBoard};
